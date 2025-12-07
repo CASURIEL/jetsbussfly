@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BussJets | Charter de Jets Privados de Lujo | Cotizaciones 24/7</title>
+    <meta name="description" content="Reserve su jet privado con BussJets. 32 años de excelencia en aviación. Flota moderna, seguridad certificada y servicio concierge 24/7.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Variables y Reset Básico */
+        :root {
+            --color-primary: #1a1a2e; /* Azul Oscuro (Marino/Noche) */
+            --color-secondary: #c89b3c; /* Dorado/Oro (Acento de lujo) */
+            --color-light: #f5f5f5;
+            --color-white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: var(--color-primary);
+            line-height: 1.6;
+            background-color: var(--color-light);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        
+        section { padding: 100px 5%; }
+
+        /* Header Mejorado */
+        .header-top {
+            background: var(--color-secondary);
+            padding: 10px;
+            text-align: center;
+            color: var(--color-white);
+            font-size: 0.9em;
+        }
+
+        .header-top a {
+            color: var(--color-white);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+        }
+
+        nav {
+            background: rgba(26, 26, 46, 0.98); /* Opacidad mejorada */
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--color-secondary);
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--color-white);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover { color: var(--color-secondary); }
+
+        .btn-quote {
+            background: var(--color-secondary);
+            color: var(--color-primary); /* Contraste para el botón principal */
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-quote:hover {
+            background: #d4af37;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%231a1a2e" width="1200" height="800"/><circle fill="%23c89b3c" opacity="0.1" cx="600" cy="400" r="300"/></svg>'); /* Placeholder Jet Image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-white);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8em; /* H1 mejorado para SEO y visibilidad */
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .hero-content .accent { color: var(--color-secondary); }
+
+        .hero-content p {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 18px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: var(--color-secondary);
+            color: var(--color-primary);
+        }
+
+        .btn-primary:hover {
+            background: #d4af37;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-white);
+            border: 2px solid var(--color-white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-white);
+            color: var(--color-primary);
+        }
+
+        /* USP Cards */
+        .usp-section {
+            background: var(--color-white);
+        }
+
+        .usp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .usp-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--color-light);
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .usp-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: #ededed;
+        }
+
+        .usp-icon { font-size: 2.5em; margin-bottom: 20px; color: var(--color-secondary); }
+
+        .usp-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        /* Value Proposition */
+        .value-section {
+            background: var(--color-primary);
+            color: var(--color-white);
+            text-align: center;
+        }
+
+        .value-section h2 {
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            color: var(--color-secondary);
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+
+        .value-item {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(200,155,60,0.3);
+            transition: 0.3s;
+            text-align: left; /* Alineación mejorada */
+        }
+
+        .value-item:hover {
+            background: rgba(200,155,60,0.1);
+            transform: scale(1.02);
+        }
+
+        .value-item h3 {
+            color: var(--color-secondary);
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        /* Fleet Section */
+        .fleet-section {
+            background: var(--color-light);
+        }
+
+        .section-title {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .fleet-card {
+            background: var(--color-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .fleet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+
+        .fleet-image {
+            height: 250px;
+            background: #334e68; /* Color sólido representativo del jet */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            color: var(--color-white);
+        }
+
+        .fleet-info {
+            padding: 30px;
+        }
+
+        .fleet-info h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .fleet-specs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .spec-label {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .spec-value {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: var(--color-primary);
+        }
+
+        .fleet-btn {
+            background: var(--color-secondary);
+            color: var(--color-primary);
+            padding: 15px;
+            text-align: center;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 10px;
+            margin-top: 20px;
+            transition: 0.3s;
+            display: block; /* Para que ocupe todo el ancho */
+        }
+
+        .fleet-btn:hover {
+            background: #d4af37;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: var(--color-white);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 60px auto 0;
+        }
+
+        .faq-item {
+            background: var(--color-light);
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #ededed;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px; /* Suficiente para expandir el contenido */
+        }
+        
+        .faq-item.active .faq-question span:last-child {
+            transform: rotate(180deg);
+        }
+
+        /* Contact Widgets */
+        .contact-widget {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp { background: #25D366; }
+        .phone { background: var(--color-secondary); }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--color-primary), #16213e);
+            color: var(--color-white);
+        }
+
+        .cta-section h2 {
+            font-size: 3em;
+            margin-bottom: 30px;
+        }
+
+        .cta-section p {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            transition: 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--color-secondary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero { height: 70vh; }
+            .hero-content h1 { font-size: 2.5em; }
+            .hero-content p { font-size: 1em; }
+            .hero-buttons { flex-direction: column; }
+            .btn-primary, .btn-secondary { padding: 15px 30px; }
+            .fleet-grid, .value-grid { grid-template-columns: 1fr; }
+            section { padding: 60px 5%; }
+            .section-title h2 { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top" role="contentinfo">
+            <span><i class="fas fa-phone"></i> +1 (555) 123-4567</span>
+            <a href="https://wa.me/15551234567" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp - Respuesta Inmediata</a>
+            <span><i class="fas fa-envelope"></i> info@flybussjets.com</span>
+        </div>
+        
+        <nav role="navigation" aria-label="Menú Principal de BussJets">
+            <a href="#inicio" class="logo">BUSSJETS</a>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#flota">Flota</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <button class="btn-quote" onclick="alert('Formulario de cotización - Te contactaremos en menos de 30 minutos')" aria-label="Cotizar un Vuelo Privado Ahora">Cotizar Ahora</button>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Charter de Jets Privados de Lujo.<br><span class="accent">Su Jet, Su Camino.</span></h1>
+            <p>32 años de excelencia en aviación. Seguridad certificada FAA y DGAC. Disponibilidad 24/7 para un servicio que va más allá de Primera Clase.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="alert('Formulario de cotización')"><i class="fas fa-paper-plane"></i> Solicitar Cotización Rápida</button>
+                <button class="btn-secondary" onclick="document.getElementById('flota').scrollIntoView({behavior: 'smooth'})"><i class="fas fa-plane"></i> Ver Flota y Precios</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="usp-section">
+        <h2 class="section-title" style="margin-bottom: 40px; font-size: 2em;">Nuestra Ventaja Competitiva</h2>
+        <div class="usp-grid">
+            <div class="usp-card">
+                <div class="usp-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Seguridad Certificada</h3>
+                <p><strong>FAA y DGAC.</strong> Historial impecable y mantenimiento cada 100 horas. Su tranquilidad es nuestra prioridad.</p>
+            </div>
+            <div class="usp-card">
+                <div class="usp-icon"><i class="fas fa-clock"></i></div>
+                <h3>Respuesta 30 Min.</h3>
+                <p><strong>Disponibilidad 24/7.</strong> Su vuelo listo en menos de 4 horas. Siempre a tiempo, sin demoras.</p>
+            </div>
+            <div class="usp-card">
+                <div class="usp-icon"><i class="fas fa-concierge-bell"></i></div>
+                <h3>Concierge Premium</h3>
+                <p>Catering gourmet, traslados VIP y gestiones de lujo personalizadas en cada destino.</p>
+            </div>
+            <div class="usp-card">
+                <div class="usp-icon"><i class="fas fa-globe-americas"></i></div>
+                <h3>Vuelos Empty Leg</h3>
+                <p>Ahorre hasta un 40% en nuestros vuelos de reubicación con rutas a América y Europa.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="value-section" id="servicios">
+        <h2>Servicios Clave de BussJets</h2>
+        <p style="max-width: 800px; margin: 0 auto 50px; font-size: 1.2em;">
+            Ofrecemos soluciones integrales para la aviación privada, diseñadas para la máxima privacidad y eficiencia.
+        </p>
+        <div class="value-grid">
+            <div class="value-item">
+                <h3><i class="fas fa-tags"></i> Empty Legs & Precios Transparentes</h3>
+                <p>Precios por hora **desde $4,500**. Acceda a nuestra lista de **vuelos Empty Leg** con grandes descuentos y sin cargos ocultos.</p>
+            </div>
+            <div class="value-item">
+                <h3><i class="fas fa-plane-departure"></i> Gestión de Aeronaves</h3>
+                <p>Servicios completos para propietarios de jets privados, incluyendo mantenimiento, tripulación, seguros y operaciones de vuelo 24/7.</p>
+            </div>
+            <div class="value-item">
+                <h3><i class="fas fa-trophy"></i> Olympus Club Membership</h3>
+                <p>Programa de fidelización para clientes frecuentes. Horas de vuelo flexibles, tarifas preferenciales y acceso prioritario a la flota.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="fleet-section" id="flota">
+        <div class="section-title">
+            <h2>Nuestra Flota de Lujo y Especificaciones</h2>
+            <p>Conozca los jets de última generación que le llevarán a su destino con total comodidad y velocidad.</p>
+        </div>
+        <div class="fleet-grid">
+            <div class="fleet-card" role="region" aria-label="Jet Learjet 55">
+                <div class="fleet-image"><i class="fas fa-jet-fighter"></i></div> 
+                <div class="fleet-info">
+                    <h3>Learjet 55</h3>
+                    <p>Jet ejecutivo ideal para rutas regionales y ejecutivas. Velocidad y cabina silenciosa.</p>
+                    <div class="fleet-specs">
+                        <div class="spec-item"><span class="spec-label">Pasajeros</span><span class="spec-value">8-9</span></div>
+                        <div class="spec-item"><span class="spec-label">Alcance</span><span class="spec-value">2,400 nm</span></div>
+                        <div class="spec-item"><span class="spec-label">Velocidad Máx.</span><span class="spec-value">528 mph</span></div>
+                        <div class="spec-item"><span class="spec-label">Tarifa Est.</span><span class="spec-value">$4,500/h</span></div>
+                    </div>
+                    <p><strong>Amenidades:</strong> WiFi de alta velocidad, bar completo, asientos reclinables.</p>
+                    <a href="#" class="fleet-btn" onclick="alert('Cotización Learjet 55')">Cotizar Learjet 55</a>
+                </div>
+            </div>
+
+            <div class="fleet-card" role="region" aria-label="Jet Citation X">
+                <div class="fleet-image"><i class="fas fa-paper-plane"></i></div>
+                <div class="fleet-info">
+                    <h3>Citation X</h3>
+                    <p>Uno de los jets privados más rápidos del mundo. Lujo y eficiencia sin compromisos.</p>
+                    <div class="fleet-specs">
+                        <div class="spec-item"><span class="spec-label">Pasajeros</span><span class="spec-value">12</span></div>
+                        <div class="spec-item"><span class="spec-label">Alcance</span><span class="spec-value">3,460 nm</span></div>
+                        <div class="spec-item"><span class="spec-label">Velocidad Máx.</span><span class="spec-value">700 mph</span></div>
+                        <div class="spec-item"><span class="spec-label">Tarifa Est.</span><span class="spec-value">$6,800/h</span></div>
+                    </div>
+                    <p><strong>Amenidades:</strong> Cabina espaciosa, suite ejecutiva, sistema Airshow, tripulación doble.</p>
+                    <a href="#" class="fleet-btn" onclick="alert('Cotización Citation X')">Cotizar Citation X</a>
+                </div>
+            </div>
+
+            <div class="fleet-card" role="region" aria-label="Jet Gulfstream G650">
+                <div class="fleet-image"><i class="fas fa-plane-up"></i></div>
+                <div class="fleet-info">
+                    <h3>Gulfstream G650</h3>
+                    <p>El estándar del lujo transcontinental. Máximo alcance y diseño interior inigualable.</p>
+                    <div class="fleet-specs">
+                        <div class="spec-item"><span class="spec-label">Pasajeros</span><span class="spec-value">14-18</span></div>
+                        <div class="spec-item"><span class="spec-label">Alcance</span><span class="spec-value">7,000 nm</span></div>
+                        <div class="spec-item"><span class="spec-label">Velocidad Máx.</span><span class="spec-value">610 mph</span></div>
+                        <div class="spec-item"><span class="spec-label">Tarifa Est.</span><span class="spec-value">$10,500/h</span></div>
+                    </div>
+                    <p><strong>Amenidades:</strong> Suites privadas, ducha, chef a bordo, sala de conferencias, mayordomo.</p>
+                    <a href="#" class="fleet-btn" onclick="alert('Cotización Gulfstream G650')">Cotizar Gulfstream G650</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+        <div class="section-title">
+            <h2>Preguntas Frecuentes (FAQ)</h2>
+            <p>Resolvemos sus dudas clave sobre precios, reservas, seguridad y servicios adicionales.</p>
+        </div>
+        <div class="faq-container" role="tablist" aria-multiselectable="true">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question" role="tab" aria-expanded="false" aria-controls="faq-ans-1">
+                    <span>¿Cuánto cuesta un vuelo privado y qué incluye?</span>
+                    <span><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer" id="faq-ans-1" role="tabpanel" aria-hidden="true">
+                    <p>Nuestros precios por hora comienzan desde **$4,500** (dependiendo del jet y la ruta). La tarifa incluye: combustible, tripulación, catering básico, seguros y tasas aeroportuarias. Ofrecemos descuentos de hasta **40% en vuelos empty-leg**.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question" role="tab" aria-expanded="false" aria-controls="faq-ans-2">
+                    <span>¿Con cuánta anticipación debo reservar?</span>
+                    <span><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer" id="faq-ans-2" role="tabpanel" aria-hidden="true">
+                    <p>Podemos organizar vuelos con tan solo **4 horas** de anticipación, sujeto a disponibilidad. Para garantizar su jet preferido y rutas específicas, recomendamos reservar con 24-48 horas de antelación.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question" role="tab" aria-expanded="false" aria-controls="faq-ans-3">
+                    <span>¿Qué servicios adicionales ofrecen (mascotas, catering especial, traslados)?</span>
+                    <span><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer" id="faq-ans-3" role="tabpanel" aria-hidden="true">
+                    <p>**Mascotas bienvenidas** sin costo extra. Ofrecemos **Catering Gourmet** personalizado con chef a bordo y **traslados VIP** en autos de lujo en su origen y destino. Todo gestionado por nuestro servicio de concierge.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question" role="tab" aria-expanded="false" aria-controls="faq-ans-4">
+                    <span>¿Tienen certificaciones de seguridad?</span>
+                    <span><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer" id="faq-ans-4" role="tabpanel" aria-hidden="true">
+                    <p>Sí, contamos con **certificaciones FAA** (Federal Aviation Administration) y **DGAC** (Dirección General de Aeronáutica Civil). Nuestra flota es sometida a un riguroso mantenimiento cada 100 horas y tenemos un historial de **32 años sin incidentes**.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contacto">
+        <h2>¿Listo para Elevar su Experiencia de Viaje?</h2>
+        <p>Contáctenos hoy y déjenos planificar su vuelo con el máximo lujo, seguridad y eficiencia.</p>
+        <button class="btn-primary" onclick="alert('Formulario de contacto - Te llamaremos en menos de 30 minutos')" style="font-size: 1.2em; padding: 20px 50px;"><i class="fas fa-headset"></i> Solicitar Cotización o Hablar con un Experto</button>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BussJets</h3>
+                <p>32 años de excelencia. Su socio de confianza para viajes de lujo aéreos y gestión de aeronaves.</p>
+                <div style="margin-top: 15px; font-size: 1.5em;">
+                    <a href="#" style="margin-right: 15px;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="margin-right: 15px;"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Servicios Clave</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Charter Privado</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Vuelos Empty Leg</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Gestión de Aeronaves</a></li>
+                    <li><a href="#"><i class="fas fa-angle-right"></i> Olympus Club</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                    <li><i class="fas fa-envelope"></i> info@flybussjets.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Miami, FL | New York, NY</li>
+                    <li><i class="fas fa-clock"></i> Disponible 24/7</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Confianza y Certificación</h3>
+                <p><i class="fas fa-certificate"></i> **FAA Certified**<br><i class="fas fa-certificate"></i> **DGAC Certified**<br><i class="fas fa-check-circle"></i> NBAA Member<br><i class="fas fa-check-circle"></i> ISO 9001</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 BussJets. Todos los derechos reservados. | <a href="#">Política de Privacidad</a> | <a href="#">Términos y Condiciones</a></p>
+        </div>
+    </footer>
+
+    <div class="contact-widget">
+        <a href="https://wa.me/15551234567" target="_blank" class="contact-btn whatsapp" title="Chatear por WhatsApp" aria-label="WhatsApp Chat"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:+15551234567" class="contact-btn phone" title="Llamar Ahora" aria-label="Llamar por Teléfono"><i class="fas fa-phone-alt"></i></a>
+    </div>
+
+    <script>
+        function toggleFaq(item) {
+            // Cierra todos los demás FAQ que no sean el actual
+            document.querySelectorAll('.faq-item').forEach(otherItem => {
+                if (otherItem !== item && otherItem.classList.contains('active')) {
+                    otherItem.classList.remove('active');
+                    otherItem.querySelector('.faq-answer').setAttribute('aria-hidden', 'true');
+                    otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Abre o cierra el FAQ actual
+            const isActive = item.classList.toggle('active');
+            item.querySelector('.faq-answer').setAttribute('aria-hidden', !isActive);
+            item.querySelector('.faq-question').setAttribute('aria-expanded', isActive);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JetQuote Pro - Calculadora de Vuelos Privados</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a192f;
+            --secondary: #112240;
+            --accent: #64ffda;
+            --accent-dark: #4db6ac;
+            --white: #e6f1ff;
+            --gray-light: #8892b0;
+            --gray: #a8b2d1;
+            --card-bg: rgba(10, 25, 47, 0.7);
+            --card-border: rgba(100, 255, 218, 0.1);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #112240 100%);
+            color: var(--white);
+            min-height: 100vh;
+            padding: 20px;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(100, 255, 218, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(100, 255, 218, 0.03) 0%, transparent 20%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .plane-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--white), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-top: 5px;
+            font-weight: 300;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            color: var(--accent);
+            background: rgba(100, 255, 218, 0.1);
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--white);
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--white);
+            font-size: 0.95rem;
+        }
+
+        .required::after {
+            content: ' *';
+            color: #ff6b6b;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .input-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        .input-container {
+            flex: 1;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 14px;
+            background: rgba(10, 25, 47, 0.6);
+            color: var(--white);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.2);
+        }
+
+        .input-field::placeholder {
+            color: var(--gray-light);
+        }
+
+        select.input-field {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2364ffda' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 15px 0 10px;
+        }
+
+        .checkbox-custom {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--accent);
+            border-radius: 6px;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 25, 47, 0.3);
+        }
+
+        .checkbox-custom input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .checkbox-custom::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 6px;
+            border: 2px solid var(--white);
+            border-top: none;
+            border-right: none;
+            transform: rotate(-45deg);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .checkbox-custom input:checked + .checkbox-custom::after {
+            opacity: 1;
+        }
+
+        .fiscal-data {
+            background: rgba(100, 255, 218, 0.05);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .fiscal-data.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-card {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 1024px) {
+            .results-card {
+                grid-column: span 1;
+            }
+        }
+
+        .results-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .result-box {
+            background: rgba(10, 25, 47, 0.8);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+        }
+
+        .result-box:hover {
+            border-color: var(--accent);
+        }
+
+        .result-title {
+            font-size: 0.95rem;
+            color: var(--gray-light);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            margin: 5px 0;
+        }
+
+        .profit-positive {
+            color: #00d9a4;
+        }
+
+        .profit-negative {
+            color: #ff6b6b;
+        }
+
+        .commission-badge {
+            background: rgba(255, 107, 107, 0.15);
+            color: #ff6b6b;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .comparative-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .comparative-table th {
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--accent);
+            padding: 14px 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparative-table td {
+            padding: 12px 12px;
+            border-bottom: 1px solid var(--card-border);
+            color: var(--white);
+        }
+
+        .comparative-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparative-table tr:hover {
+            background: rgba(100, 255, 218, 0.05);
+        }
+
+        .comparative-table tr.selected {
+            background: rgba(100, 255, 218, 0.15);
+        }
+
+        .comparative-table tr.selected td {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(100, 255, 218, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(100, 255, 218, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(10, 25, 47, 0.8);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(100, 255, 218, 0.1);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        .exchange-rate {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .exchange-rate p {
+            margin: 5px 0;
+            color: #ffd700;
+            font-weight: 500;
+        }
+
+        .exchange-rate small {
+            color: var(--gray-light);
+            font-size: 0.85rem;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .summary-section {
+            background: rgba(10, 25, 47, 0.6);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 25px;
+            border: 1px solid var(--card-border);
+        }
+
+        .summary-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .summary-label {
+            color: var(--gray);
+        }
+
+        .summary-value {
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .summary-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 15px;
+            text-align: center;
+            padding-top: 15px;
+            border-top: 2px solid var(--accent);
+        }
+
+        .exchange-rate {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .exchange-rate p {
+            margin: 5px 0;
+            color: #ffd700;
+            font-weight: 500;
+        }
+
+        .exchange-rate small {
+            color: var(--gray-light);
+            font-size: 0.85rem;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--gray-light);
+            font-size: 0.9rem;
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+
+        .disclaimer {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #ff6b6b;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                min-width: auto;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(100, 255, 218, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(100, 255, 218, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(100, 255, 218, 0); }
+        }
+
+        .currency-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        .badge-mxn {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+        }
+
+        .badge-usd {
+            background: rgba(0, 123, 255, 0.2);
+            color: #007bff;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-plane-departure plane-icon"></i>
+                <h1>JetQuote Pro</h1>
+            </div>
+            <p class="subtitle">Calculadora Profesional de Cotizaciones para Vuelos Privados</p>
+        </div>
+
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <h2 class="card-title">Información de la Cotización</h2>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Título de la Cotización</label>
+                    <input type="text" id="titulo" class="input-field" placeholder="Ej: Vuelo CDMX - Cancún" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Moneda</label>
+                    <div class="input-group">
+                        <div class="input-container">
+                            <select id="moneda" class="input-field">
+                                <option value="MXN">MXN (Pesos Mexicanos)</option>
+                                <option value="USD">USD (Dólares)</option>
+                            </select>
+                        </div>
+                        <div class="input-container">
+                            <label class="form-label">Tipo de Cambio</label>
+                            <input type="number" id="tipoCambio" class="input-field" placeholder="20.50" step="0.0001" value="18.50">
+                            <small class="exchange-rate-info" style="color: var(--gray-light); display: block; margin-top: 5px;">1 USD = 18.50 MXN (promedio)</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Precio del Servicio <span class="currency-badge badge-mxn" id="precioCurrency">MXN</span></label>
+                    <input type="number" id="precioServicio" class="input-field" placeholder="150000.00" step="0.01" required>
+                    <small class="disclaimer">Este es el precio que el cliente pagará por el vuelo privado</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Gasto al Capitán (Costo Operativo)</label>
+                    <input type="number" id="gastoCapitan" class="input-field" placeholder="85000.00" step="0.01" required>
+                    <small class="disclaimer">Costo real del servicio con el proveedor (capitán/aviación)</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Meses Sin Intereses</label>
+                    <select id="mesesSinIntereses" class="input-field">
+                        <option value="0">1 Pago (Sin meses)</option>
+                        <option value="3">3 Meses</option>
+                        <option value="6">6 Meses</option>
+                        <option value="9">9 Meses</option>
+                        <option value="12">12 Meses</option>
+                    </select>
+                    <div class="exchange-rate">
+                        <p><i class="fas fa-info-circle"></i> Tarifas Mercado Pago MSI</p>
+                        <small>• 0 meses: 3.49% + fee + IVA</small>
+                        <small>• 3 meses: 4.69% + IVA</small>
+                        <small>• 6 meses: 7.69% + IVA</small>
+                        <small>• 9 meses: 11.19% + IVA</small>
+                        <small>• 12 meses: 12.89% + IVA</small>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <div class="checkbox-custom">
+                        <input type="checkbox" id="quiereFactura" checked>
+                        <label for="quiereFactura" class="form-label">¿Cliente requiere factura? (IVA 16%)</label>
+                    </div>
+                </div>
+
+                <div class="fiscal-data" id="fiscalData">
+                    <h3 style="color: var(--accent); margin-bottom: 15px; font-weight: 600;">Datos Fiscales (Obligatorios para factura)</h3>
+                    <div class="input-group">
+                        <div class="input-container">
+                            <label class="form-label required">RFC</label>
+                            <input type="text" id="rfc" class="input-field" placeholder="XAXX010101000" maxlength="13">
+                        </div>
+                        <div class="input-container">
+                            <label class="form-label required">Régimen Fiscal</label>
+                            <select id="regimenFiscal" class="input-field">
+                                <option value="">Seleccionar</option>
+                                <option value="601">General de Ley Personas Morales</option>
+                                <option value="603">Personas Morales con Fines no Lucrativos</option>
+                                <option value="605">Sueldos y Salarios e Ingresos Asimilados</option>
+                                <option value="606">Arrendamiento</option>
+                                <option value="608">Demás ingresos</option>
+                                <option value="610">Residentes en el Extranjero sin Establecimiento Permanente</option>
+                                <option value="611">Ingresos por Dividendos</option>
+                                <option value="612">Personas Físicas con Actividades Empresariales y Profesionales</option>
+                                <option value="614">Ingresos por Intereses</option>
+                                <option value="616">Sin Obligaciones Fiscales</option>
+                                <option value="620">Sociedades Cooperativas de Producción</option>
+                                <option value="621">Régimen de Incorporación Fiscal</option>
+                                <option value="622">Actividades Agrícolas, Ganaderas, Silvícolas y Pesqueras</option>
+                                <option value="623">Régimen de los Ingresos por Obtención de Premios</option>
+                                <option value="624">Régimen de Actividades Empresariales con Ingresos a través de Plataformas Tecnológicas</option>
+                                <option value="625">Régimen Simplificado de Confianza</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">Razón Social</label>
+                        <input type="text" id="razonSocial" class="input-field" placeholder="Empresa S.A. de C.V.">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">Domicilio Fiscal</label>
+                        <input type="text" id="domicilioFiscal" class="input-field" placeholder="Calle, Número, Colonia, Ciudad">
+                    </div>
+                    <div class="input-group">
+                        <div class="input-container">
+                            <label class="form-label required">Código Postal</label>
+                            <input type="text" id="codigoPostal" class="input-field" placeholder="50000" maxlength="5">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h2 class="card-title">Datos del Cliente</h2>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Nombre Completo</label>
+                    <input type="text" id="nombreCliente" class="input-field" placeholder="Juan Pérez García" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Email</label>
+                    <input type="email" id="emailCliente" class="input-field" placeholder="cliente@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Teléfono</label>
+                    <input type="tel" id="telefonoCliente" class="input-field" placeholder="+52 55 1234 5678">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Vigencia de la Cotización (días)</label>
+                    <input type="number" id="vigenciaDias" class="input-field" value="7" min="1" max="30">
+                    <small class="disclaimer">La cotización expirará después de este período</small>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h2 class="card-title">Resumen de Cálculos</h2>
+                    </div>
+                    
+                    <div class="results-container">
+                        <div class="result-box">
+                            <div class="result-title">
+                                <i class="fas fa-tag"></i> Precio Base
+                            </div>
+                            <div class="result-value" id="precioBase">$0.00</div>
+                            <div class="commission-badge">
+                                <i class="fas fa-percentage"></i> Sin IVA
+                            </div>
+                        </div>
+                        
+                        <div class="result-box">
+                            <div class="result-title">
+                                <i class="fas fa-file-invoice"></i> IVA (16%)
+                            </div>
+                            <div class="result-value" id="ivaValor">$0.00</div>
+                            <div class="commission-badge">
+                                <i class="fas fa-info-circle"></i> Requiere factura
+                            </div>
+                        </div>
+                        
+                        <div class="result-box">
+                            <div class="result-title">
+                                <i class="fas fa-credit-card"></i> Comisión Total
+                            </div>
+                            <div class="result-value" id="comisionTotal">$0.00</div>
+                            <div class="commission-badge">
+                                <i class="fas fa-percentage"></i> <span id="porcentajeComision">0.00%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="result-box">
+                            <div class="result-title">
+                                <i class="fas fa-chart-line"></i> Ganancia Neta
+                            </div>
+                            <div class="result-value profit-positive" id="gananciaNeta">$0.00</div>
+                            <div class="commission-badge">
+                                <i class="fas fa-money-bill-wave"></i> Después de comisiones
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(100, 255, 218, 0.05); border-radius: 12px;">
+                        <p style="color: var(--accent); font-weight: 600; margin-bottom: 8px;">
+                            <i class="fas fa-exclamation-triangle"></i> Pasarela de Pago Seleccionada
+                        </p>
+                        <p id="pasarelaInfo" style="color: var(--white); font-weight: 500;">
+                            Mercado Pago (MXN) - 3.49% + fee fijo + IVA
+                        </p>
+                        <p style="color: var(--gray-light); font-size: 0.9rem; margin-top: 5px;">
+                            <i class="fas fa-info-circle"></i> Comisión adicional del 3% incluida
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card results-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <h2 class="card-title">Comparativa de Opciones de Pago</h2>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="comparative-table">
+                        <thead>
+                            <tr>
+                                <th>Plazo</th>
+                                <th>Comisión Total</th>
+                                <th>Monto Final</th>
+                                <th>Pago Mensual</th>
+                                <th>Ganancia Neta</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaMSI">
+                            <!-- Los datos se generarán dinámicamente con JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary pulse" id="verResumen">
+                        <i class="fas fa-eye"></i> Ver Resumen Completo
+                    </button>
+                    <button class="btn btn-secondary" id="copiarCotizacion">
+                        <i class="fas fa-copy"></i> Copiar Cotización
+                    </button>
+                    <button class="btn btn-whatsapp" id="enviarWhatsApp">
+                        <i class="fab fa-whatsapp"></i> Enviar por WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>JetQuote Pro v2.1 - Sistema de Cotización para Vuelos Privados</p>
+            <p style="color: var(--gray-light); margin-top: 5px;">© 2025 Jets Privados México | Cálculos actualizados con tarifas reales de Mercado Pago y Stripe</p>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales y constantes
+        const COMISIONES_MP = {
+            '0': 3.49,   // 1 pago
+            '3': 4.69,   // 3 meses
+            '6': 7.69,   // 6 meses
+            '9': 11.19,  // 9 meses
+            '12': 12.89  // 12 meses
+        };
+
+        const COMISIONES_STRIPE = {
+            MXN: { base: 3.6, fee: 3 },     // 3.6% + $3 MXN
+            USD: { base: 2.9, fee: 0.30 }   // 2.9% + $0.30 USD
+        };
+
+        const COMISION_ADICIONAL = 3.0; // 3% comisión adicional
+        const IVA = 16.0; // 16% IVA
+
+        // Elementos DOM
+        const elementos = {
+            titulo: document.getElementById('titulo'),
+            moneda: document.getElementById('moneda'),
+            tipoCambio: document.getElementById('tipoCambio'),
+            precioServicio: document.getElementById('precioServicio'),
+            gastoCapitan: document.getElementById('gastoCapitan'),
+            mesesSinIntereses: document.getElementById('mesesSinIntereses'),
+            quiereFactura: document.getElementById('quiereFactura'),
+            rfc: document.getElementById('rfc'),
+            regimenFiscal: document.getElementById('regimenFiscal'),
+            razonSocial: document.getElementById('razonSocial'),
+            domicilioFiscal: document.getElementById('domicilioFiscal'),
+            codigoPostal: document.getElementById('codigoPostal'),
+            nombreCliente: document.getElementById('nombreCliente'),
+            emailCliente: document.getElementById('emailCliente'),
+            telefonoCliente: document.getElementById('telefonoCliente'),
+            vigenciaDias: document.getElementById('vigenciaDias'),
+            fiscalData: document.getElementById('fiscalData'),
+            precioCurrency: document.getElementById('precioCurrency'),
+            precioBase: document.getElementById('precioBase'),
+            ivaValor: document.getElementById('ivaValor'),
+            comisionTotal: document.getElementById('comisionTotal'),
+            porcentajeComision: document.getElementById('porcentajeComision'),
+            gananciaNeta: document.getElementById('gananciaNeta'),
+            pasarelaInfo: document.getElementById('pasarelaInfo'),
+            tablaMSI: document.getElementById('tablaMSI'),
+            verResumen: document.getElementById('verResumen'),
+            copiarCotizacion: document.getElementById('copiarCotizacion'),
+            enviarWhatsApp: document.getElementById('enviarWhatsApp'),
+            exchangeRateInfo: document.querySelector('.exchange-rate-info')
+        };
+
+        // Estado actual
+        let cotizacionActual = null;
+
+        // Event Listeners
+        function inicializarEventListeners() {
+            elementos.moneda.addEventListener('change', actualizarMoneda);
+            elementos.quiereFactura.addEventListener('change', toggleFiscalData);
+            elementos.verResumen.addEventListener('click', mostrarResumen);
+            elementos.copiarCotizacion.addEventListener('click', copiarCotizacion);
+            elementos.enviarWhatsApp.addEventListener('click', enviarWhatsApp);
+            
+            // Eventos para recalcular automáticamente
+            elementos.precioServicio.addEventListener('input', calcularCotizacion);
+            elementos.gastoCapitan.addEventListener('input', calcularCotizacion);
+            elementos.mesesSinIntereses.addEventListener('change', calcularCotizacion);
+            elementos.tipoCambio.addEventListener('input', calcularCotizacion);
+            elementos.quiereFactura.addEventListener('change', calcularCotizacion);
+        }
+
+        // Funciones principales
+        function actualizarMoneda() {
+            const moneda = elementos.moneda.value;
+            
+            if (moneda === 'MXN') {
+                elementos.tipoCambio.parentElement.parentElement.classList.add('hidden');
+                elementos.precioCurrency.textContent = 'MXN';
+                elementos.precioCurrency.className = 'currency-badge badge-mxn';
+                elementos.pasarelaInfo.textContent = 'Mercado Pago (MXN) - Tarifas MSI variables + IVA';
+            } else {
+                elementos.tipoCambio.parentElement.parentElement.classList.remove('hidden');
+                elementos.precioCurrency.textContent = 'USD';
+                elementos.precioCurrency.className = 'currency-badge badge-usd';
+                elementos.pasarelaInfo.textContent = 'Stripe USD (2.9% + $0.30) - Sin MSI';
+                elementos.mesesSinIntereses.value = '0'; // Stripe no tiene MSI
+            }
+            
+            calcularCotizacion();
+        }
+
+        function toggleFiscalData() {
+            if (elementos.quiereFactura.checked) {
+                elementos.fiscalData.classList.add('show');
+            } else {
+                elementos.fiscalData.classList.remove('show');
+            }
+        }
+
+        function calcularIVA(precioBase) {
+            if (elementos.quiereFactura.checked) {
+                return (precioBase * IVA) / 100;
+            }
+            return 0;
+        }
+
+        function calcularComisionPasarela(totalConIVA, meses) {
+            const moneda = elementos.moneda.value;
+            const tipoCambio = parseFloat(elementos.tipoCambio.value) || 18.50;
+            
+            if (moneda === 'MXN') {
+                // Mercado Pago MXN
+                const porcentajeMP = COMISIONES_MP[meses] || COMISIONES_MP['0'];
+                const comisionBase = (totalConIVA * porcentajeMP) / 100;
+                const feeFijo = meses === '0' ? 4.64 : 0; // Solo para 1 pago
+                const comisionConIVA = (comisionBase + feeFijo) * (1 + IVA/100);
+                return comisionConIVA;
+            } else {
+                // Stripe USD
+                const tarifa = COMISIONES_STRIPE.USD;
+                const comisionBase = (totalConIVA * tarifa.base) / 100;
+                const comisionTotal = comisionBase + tarifa.fee;
+                return comisionTotal;
+            }
+        }
+
+        function calcularComisionExtra(totalConIVA) {
+            return (totalConIVA * COMISION_ADICIONAL) / 100;
+        }
+
+        function calcularGanancia(precioTotal, gastoCapitan, comisionesTotales) {
+            return precioTotal - gastoCapitan - comisionesTotales;
+        }
+
+        function formatearNumero(numero) {
+            if (isNaN(numero) || numero === null || numero === undefined) return '$0.00';
+            
+            const formato = new Intl.NumberFormat('es-MX', {
+                style: 'currency',
+                currency: elementos.moneda.value,
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            
+            return formato.format(numero);
+        }
+
+        function formatearPorcentaje(numero) {
+            return numero.toFixed(2) + '%';
+        }
+
+        function calcularCotizacion() {
+            const precioServicio = parseFloat(elementos.precioServicio.value) || 0;
+            const gastoCapitan = parseFloat(elementos.gastoCapitan.value) || 0;
+            const meses = elementos.mesesSinIntereses.value;
+            const moneda = elementos.moneda.value;
+            const tipoCambio = parseFloat(elementos.tipoCambio.value) || 18.50;
+            
+            if (precioServicio <= 0 || gastoCapitan < 0) {
+                limpiarResultados();
+                return;
+            }
+            
+            // Cálculos principales
+            const iva = calcularIVA(precioServicio);
+            const totalConIVA = precioServicio + iva;
+            const comisionPasarela = calcularComisionPasarela(totalConIVA, meses);
+            const comisionExtra = calcularComisionExtra(totalConIVA);
+            const comisionesTotales = comisionPasarela + comisionExtra;
+            const precioFinal = totalConIVA + comisionesTotales;
+            const pagoMensual = meses === '0' ? precioFinal : precioFinal / parseInt(meses);
+            const ganancia = calcularGanancia(precioFinal, gastoCapitan, comisionesTotales);
+            
+            // Calcular porcentaje total de comisiones
+            const porcentajeComisionTotal = (comisionesTotales / totalConIVA) * 100;
+            
+            // Guardar cotización actual
+            cotizacionActual = {
+                precioServicio,
+                gastoCapitan,
+                iva,
+                totalConIVA,
+                comisionPasarela,
+                comisionExtra,
+                comisionesTotales,
+                precioFinal,
+                pagoMensual,
+                ganancia,
+                porcentajeComisionTotal,
+                moneda,
+                tipoCambio,
+                meses,
+                quiereFactura: elementos.quiereFactura.checked,
+                titulo: elementos.titulo.value,
+                nombreCliente: elementos.nombreCliente.value,
+                emailCliente: elementos.emailCliente.value,
+                telefonoCliente: elementos.telefonoCliente.value,
+                vigenciaDias: elementos.vigenciaDias.value
+            };
+            
+            // Actualizar vista
+            actualizarResultados();
+            generarTablaMSI();
+        }
+
+        function limpiarResultados() {
+            elementos.precioBase.textContent = '$0.00';
+            elementos.ivaValor.textContent = '$0.00';
+            elementos.comisionTotal.textContent = '$0.00';
+            elementos.porcentajeComision.textContent = '0.00%';
+            elementos.gananciaNeta.textContent = '$0.00';
+            elementos.gananciaNeta.className = 'result-value';
+            elementos.tablaMSI.innerHTML = '';
+        }
+
+        function actualizarResultados() {
+            if (!cotizacionActual) return;
+            
+            elementos.precioBase.textContent = formatearNumero(cotizacionActual.precioServicio);
+            elementos.ivaValor.textContent = formatearNumero(cotizacionActual.iva);
+            elementos.comisionTotal.textContent = formatearNumero(cotizacionActual.comisionesTotales);
+            elementos.porcentajeComision.textContent = formatearPorcentaje(cotizacionActual.porcentajeComisionTotal);
+            
+            elementos.gananciaNeta.textContent = formatearNumero(cotizacionActual.ganancia);
+            if (cotizacionActual.ganancia >= 0) {
+                elementos.gananciaNeta.className = 'result-value profit-positive';
+            } else {
+                elementos.gananciaNeta.className = 'result-value profit-negative';
+            }
+        }
+
+        function generarTablaMSI() {
+            if (!cotizacionActual) return;
+            
+            elementos.tablaMSI.innerHTML = '';
+            
+            const mesesOpciones = elementos.moneda.value === 'MXN' ? ['0', '3', '6', '9', '12'] : ['0'];
+            const mesesSeleccionado = elementos.mesesSinIntereses.value;
+            
+            mesesOpciones.forEach(meses => {
+                const fila = document.createElement('tr');
+                if (meses === mesesSeleccionado) {
+                    fila.classList.add('selected');
+                }
+                
+                // Calcular para cada opción
+                const iva = calcularIVA(cotizacionActual.precioServicio);
+                const totalConIVA = cotizacionActual.precioServicio + iva;
+                const comisionPasarela = calcularComisionPasarela(totalConIVA, meses);
+                const comisionExtra = calcularComisionExtra(totalConIVA);
+                const comisionesTotales = comisionPasarela + comisionExtra;
+                const precioFinal = totalConIVA + comisionesTotales;
+                const pagoMensual = meses === '0' ? precioFinal : precioFinal / parseInt(meses);
+                const ganancia = calcularGanancia(precioFinal, cotizacionActual.gastoCapitan, comisionesTotales);
+                const porcentajeComision = (comisionesTotales / totalConIVA) * 100;
+                
+                // Formatear los valores
+                const comisionFormateada = formatearNumero(comisionesTotales) + ' (' + formatearPorcentaje(porcentajeComision) + ')';
+                const precioFinalFormateado = formatearNumero(precioFinal);
+                const pagoMensualFormateado = meses === '0' ? 'Pago único' : formatearNumero(pagoMensual) + ' x ' + meses + ' meses';
+                const gananciaFormateada = formatearNumero(ganancia);
+                
+                // Crear celdas
+                fila.innerHTML = `
+                    <td><strong>${meses === '0' ? '1 Pago' : meses + ' Meses'}</strong></td>
+                    <td>${comisionFormateada}</td>
+                    <td>${precioFinalFormateado}</td>
+                    <td>${pagoMensualFormateado}</td>
+                    <td class="${ganancia >= 0 ? 'profit-positive' : 'profit-negative'}">${gananciaFormateada}</td>
+                `;
+                
+                elementos.tablaMSI.appendChild(fila);
+            });
+        }
+
+        function mostrarResumen() {
+            if (!validarFormulario()) {
+                alert('⚠️ Por favor completa los campos obligatorios:\n- Título de la cotización\n- Precio del servicio\n- Gasto al capitán\n- Nombre y email del cliente');
+                return;
+            }
+            
+            if (!cotizacionActual) {
+                calcularCotizacion();
+            }
+            
+            if (!cotizacionActual || cotizacionActual.precioServicio <= 0) {
+                alert('⚠️ Por favor ingresa un precio de servicio válido');
+                return;
+            }
+            
+            // Crear resumen en una ventana modal o alerta mejorada
+            const resumen = `
+🌟 **RESUMEN DE COTIZACIÓN - JETQUOTE PRO** 🌟
+
+✈️ **${elementos.titulo.value || 'Vuelo Privado'}**
+📅 Vigencia: ${elementos.vigenciaDias.value} días
+
+💰 **DETALLES FINANCIEROS:**
+• Precio Base: ${formatearNumero(cotizacionActual.precioServicio)}
+• IVA (16%): ${formatearNumero(cotizacionActual.iva)}
+• Comisión Pasarela: ${formatearNumero(cotizacionActual.comisionPasarela)}
+• Comisión Adicional (3%): ${formatearNumero(cotizacionActual.comisionExtra)}
+• **TOTAL A COBRAR: ${formatearNumero(cotizacionActual.precioFinal)}**
+
+📊 **GANANCIA:**
+• Costo Operativo: ${formatearNumero(cotizacionActual.gastoCapitan)}
+• **GANANCIA NETA: ${formatearNumero(cotizacionActual.ganancia)}**
+
+💳 **OPCIÓN SELECCIONADA:**
+• ${elementos.moneda.value === 'MXN' ? 'Mercado Pago' : 'Stripe USD'}
+• ${cotizacionActual.meses === '0' ? '1 Pago' : cotizacionActual.meses + ' Meses Sin Intereses'}
+• Pago Mensual: ${cotizacionActual.meses === '0' ? 'Pago único' : formatearNumero(cotizacionActual.pagoMensual)}
+
+👤 **CLIENTE:**
+• Nombre: ${elementos.nombreCliente.value}
+• Email: ${elementos.emailCliente.value}
+• Teléfono: ${elementos.telefonoCliente.value || 'No proporcionado'}
+
+🔒 **DETALLES ADICIONALES:**
+• Factura: ${elementos.quiereFactura.checked ? 'Sí (RFC: ' + elementos.rfc.value + ')' : 'No'}
+• Tipo de Cambio: 1 USD = ${elementos.tipoCambio.value} MXN
+
+⚡ Generado automáticamente por JetQuote Pro
+            `;
+            
+            // Mostrar en un modal o alerta mejorada
+            alert(resumen);
+        }
+
+        function copiarCotizacion() {
+            if (!validarFormulario() || !cotizacionActual) {
+                mostrarResumen();
+                return;
+            }
+            
+            const resumen = `
+JETQUOTE PRO - COTIZACIÓN OFICIAL
+====================================
+
+Título: ${elementos.titulo.value}
+Fecha: ${new Date().toLocaleDateString('es-MX')}
+Vigencia: ${elementos.vigenciaDias.value} días
+
+CLIENTE:
+Nombre: ${elementos.nombreCliente.value}
+Email: ${elementos.emailCliente.value}
+Teléfono: ${elementos.telefonoCliente.value || 'N/A'}
+
+DETALLES DEL SERVICIO:
+Precio Base: ${formatearNumero(cotizacionActual.precioServicio)}
+${elementos.quiereFactura.checked ? `IVA (16%): ${formatearNumero(cotizacionActual.iva)}` : 'Sin factura (IVA no incluido)'}
+
+COMISIONES:
+${elementos.moneda.value === 'MXN' ? 
+    `Pasarela (Mercado Pago ${cotizacionActual.meses === '0' ? '1 pago' : cotizacionActual.meses + ' meses'}): ${formatearNumero(cotizacionActual.comisionPasarela)}` : 
+    `Pasarela (Stripe USD): ${formatearNumero(cotizacionActual.comisionPasarela)}`
+}
+Comisión Adicional (3%): ${formatearNumero(cotizacionActual.comisionExtra)}
+TOTAL COMISIONES: ${formatearNumero(cotizacionActual.comisionesTotales)}
+
+RESUMEN FINAL:
+TOTAL A COBRAR: ${formatearNumero(cotizacionActual.precioFinal)}
+${cotizacionActual.meses !== '0' ? `Pago Mensual (${cotizacionActual.meses} meses): ${formatearNumero(cotizacionActual.pagoMensual)}` : 'Pago único'}
+
+GANANCIA:
+Costo Operativo (Capitán): ${formatearNumero(cotizacionActual.gastoCapitan)}
+GANANCIA NETA: ${formatearNumero(cotizacionActual.ganancia)}
+
+DATOS FISCALES:
+${elementos.quiereFactura.checked ? 
+    `RFC: ${elementos.rfc.value}
+Razón Social: ${elementos.razonSocial.value}
+Régimen Fiscal: ${elementos.regimenFiscal.options[elementos.regimenFiscal.selectedIndex].text}
+Domicilio: ${elementos.domicilioFiscal.value}, CP: ${elementos.codigoPostal.value}` : 
+    'Cliente no requiere factura'}
+
+CONDICIONES:
+- Esta cotización expira en ${elementos.vigenciaDias.value} días
+- Los pagos se procesan a través de ${elementos.moneda.value === 'MXN' ? 'Mercado Pago' : 'Stripe USD'}
+- La ganancia neta se calcula después de todas las comisiones y costos operativos
+
+Generado por: JetQuote Pro v2.1
+Contacto: ventas@jetsprivados.com | +52 55 1234 5678
+            `;
+            
+            navigator.clipboard.writeText(resumen).then(() => {
+                alert('✅ Cotización copiada al portapapeles exitosamente!');
+            }).catch(err => {
+                console.error('Error al copiar:', err);
+                alert('❌ Error al copiar la cotización');
+            });
+        }
+
+        function enviarWhatsApp() {
+            if (!validarFormulario() || !cotizacionActual) {
+                mostrarResumen();
+                return;
+            }
+            
+            const telefono = elementos.telefonoCliente.value.replace(/\D/g, '');
+            if (!telefono) {
+                alert('⚠️ Por favor ingresa el teléfono del cliente para enviar por WhatsApp');
+                return;
+            }
+            
+            const mensaje = `
+*✈️ JETQUOTE PRO - COTIZACIÓN OFICIAL* ✈️
+
+*${elementos.titulo.value}*
+
+*💰 RESUMEN DE PAGO:*
+• Precio: ${formatearNumero(cotizacionActual.precioServicio)}
+• ${elementos.quiereFactura.checked ? `• IVA (16%): ${formatearNumero(cotizacionActual.iva)}` : '• Sin factura'}
+• Total a pagar: *${formatearNumero(cotizacionActual.precioFinal)}*
+• ${cotizacionActual.meses === '0' ? '💳 Pago único' : `💸 ${cotizacionActual.meses} pagos mensuales de ${formatearNumero(cotizacionActual.pagoMensual)}`}
+
+*📊 DETALLES:*
+• Ganancia neta: ${formatearNumero(cotizacionActual.ganancia)}
+• Vigencia: ${elementos.vigenciaDias.value} días
+• Forma de pago: ${elementos.moneda.value === 'MXN' ? 'Mercado Pago' : 'Stripe USD'}
+
+*📍 DATOS IMPORTANTES:*
+${elementos.quiereFactura.checked ? `• Factura a: ${elementos.razonSocial.value}` : '• Sin factura fiscal'}
+
+*📞 ¿Listo para volar?*
+Responde a este mensaje para confirmar tu compra o solicitar más información.
+
+*🔒 Enlace de pago seguro:*
+Se generará automáticamente al confirmar
+
+*JetQuote Pro - La mejor experiencia en vuelos privados* ✈️✨
+            `;
+            
+            const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        }
+
+        function validarFormulario() {
+            const camposObligatorios = [
+                elementos.titulo.value,
+                elementos.precioServicio.value,
+                elementos.gastoCapitan.value,
+                elementos.nombreCliente.value,
+                elementos.emailCliente.value
+            ];
+            
+            return camposObligatorios.every(campo => campo && campo.trim() !== '');
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            inicializarEventListeners();
+            toggleFiscalData();
+            calcularCotizacion(); // Cálculo inicial
+            
+            // Mensaje de bienvenida
+            console.log('🌟 JetQuote Pro - Sistema de Cotización para Vuelos Privados');
+            console.log('✅ Sistema cargado correctamente - Listo para calcular cotizaciones');
+        });
+    </script>
+</body>
+</html>
